@@ -1,0 +1,150 @@
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-image: url("images/travel.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+}
+
+/* Main heading */
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 36px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 3px 8px black;
+    margin-bottom: 10px;
+}
+
+h2 {
+    text-align: center;
+    color: white;
+    font-size: 15px;
+    text-shadow: 1px 2px 5px black;
+    margin-bottom: 25px;
+}
+
+/* Form container */
+form {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(12px);
+
+    width: 450px;
+    max-width: 100%;
+    margin: auto;
+    padding: 30px;
+
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Labels */
+label {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #263746;
+    margin-top: 10px;
+}
+
+/* Input fields and dropdown */
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 7px 0 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 14px;
+    background-color: #f8fafc;
+
+    transition: 0.3s ease;
+}
+
+/* Input focus effect */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #0077b6;
+    box-shadow: 0 0 6px rgba(0, 119, 182, 0.3);
+    background-color: white;
+}
+
+/* Checkboxes and radio buttons */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #0077b6;
+    cursor: pointer;
+    margin: 10px 6px 10px 0;
+}
+
+
+/* Checkbox and radio labels */
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+/* Submit button */
+button {
+    width: 100%;
+    padding: 14px;
+
+    background: linear-gradient(135deg, #0077b6, #023e8a);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    margin-top: 20px;
+
+    transition: all 0.3s ease;
+}
+
+/* Button hover animation */
+button:hover {
+    background: linear-gradient(135deg, #023e8a, #001d3d);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Button click effect */
+button:active {
+    transform: scale(0.98);
+}
+
+/* Responsive design */
+@media (max-width: 500px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    form {
+        padding: 20px;
+    }
+}

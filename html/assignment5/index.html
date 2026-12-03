@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Event_Registration_Portal</title>
+    </head>
+    <body>
+        <header>
+            <h1>EVENT REGISTRATION PORTAL</h1>
+            <p> Welcome to our exciting event! Join us for an amazing
+                experience filled with learning, networking, fun, and
+                new opportunities. Register now to reserve your spot
+                and be a part of this special occasion.</p>
+        </header>
+        <main>
+            <section>
+                <h2>About the Event</h2>
+                <p>
+                    Join us for Tech Fest 2026, an exciting technology
+                    event where students and professionals come together
+                    to explore new innovations, artificial intelligence,
+                    web development, and future technologies.
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    <time datetime="2026-12-15">December 15, 2026</time>
+                </p>
+                <p>
+                    <strong>Time:</strong> 9:00 AM to 4:00 PM
+                </p>
+                <p>
+                    <strong>Location:</strong>
+                </p>
+                    <address>
+                        Sasi Memorial Auditorium,<br>
+                        Kollam, Kerala, India
+                    </address>  
+            </section>
+            <section>
+                <h2>Event Registration Form</h2>
+
+                <form action="#" method="post">
+
+                    <fieldset>
+                        <legend>Personal Details</legend>
+
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name"
+                                placeholder="Enter your name" required>
+                        <br><br>
+
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email"
+                                placeholder="Enter your email" required>
+                        <br><br>
+
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone"
+                                placeholder="Enter your phone number" required>
+                        <br><br>
+
+                        <label for="dob">Date of Birth:</label>
+                        <input type="date" id="dob" name="dob" required>
+                        <br><br>
+
+                    </fieldset>
+                    <br>
+
+                    <label for="ticket">Select Ticket Type:</label>
+
+                    <select id="ticket" name="ticket" required>
+                        <option value="">-- Select Ticket --</option>
+                        <option value="standard">Standard Ticket</option>
+                        <option value="premium">Premium Ticket</option>
+                        <option value="vip">VIP Ticket</option>
+                    </select>
+                    <br><br>
+
+                    <p>Meal Preference:</p>
+
+                    <input type="radio" id="veg" name="meal" value="vegetarian">
+                    <label for="veg">Vegetarian</label>
+
+                    <input type="radio" id="nonveg" name="meal" value="non-vegetarian">
+                    <label for="nonveg">Non-Vegetarian</label>
+
+                    <br><br>
+
+                    <label for="comments">Additional Comments:</label>
+                    <br>
+
+                    <textarea id="comments" name="comments"
+                            rows="5" cols="40"
+                            placeholder="Enter your comments here..."></textarea>
+
+                    <br><br>
+
+                    <input type="checkbox" id="terms" name="terms"
+                            value="accepted" required>
+
+                    <label for="terms">
+                        I accept the terms and conditions
+                    </label>
+
+                    <br><br>
+
+                    <button type="submit">Register Now</button>
+
+                </form>  
+            </section>
+        </main>
+
+    </body>
+</html>
