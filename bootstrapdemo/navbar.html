@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Navbar</title>
+    <link rel="stylesheet" href="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-black">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-4 " href="#">
+                <img src="images/html-5.png" height="38" class="me-2">
+                <img src="images/css-3.png" height="38" class="me-2">
+                <img src="images/bootstrap.png" height="38" class="me-2">
+                <img src="images/js.png" height="38" class="me-2">
+                <span class="frontend-title">FRONTEND</span>
+            </a>
+            <!---Hamburger button-->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" 
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!---Menu-->
+            <div class="collapse navbar-collapse" id="nav">
+                <!---ms-auto pushes the links to the right-->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cards">Cards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#form">Form</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <script src="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+
+</html>

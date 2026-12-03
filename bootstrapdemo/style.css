@@ -1,0 +1,43 @@
+
+@font-face {
+    font-family: 'Uber Move';
+    src: url('fonts/UberMoveBold.otf') format('truetype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Uber Move 2';
+    src: url('fonts/UberMoveMedium.otf');
+    font-weight: 500;
+}
+.frontend-title{
+    position: relative;
+    top: 5px;
+    font-family:'Uber Move', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+}
+
+h1{
+    font-family: 'Uber Move', sans-serif !important;
+    font-weight:bold;
+    color: aliceblue;
+    font-size: 64px !important;
+}
+
+h3{
+    font-family: 'Uber Move', sans-serif !important;
+    font-weight: 600;
+
+}
+
+body {
+    font-family: 'Uber Move 2', sans-serif;
+    font-weight: 500;
+}
+
+.form-control::placeholder {
+    font-family: 'Uber Move 2';
+    color: #bdbdbd;
+    font-weight: 200;
+}
