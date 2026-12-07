@@ -1,0 +1,427 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CUSTOM FONT */
+@font-face {
+    font-family: 'Uber';
+    src: url('/cms/fonts/UberMoveBold.otf') format('opentype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Uber';
+    src: url('/cms/fonts/UberMoveMedium.otf') format('opentype');
+    font-weight: 500;
+}
+
+/* BACKGROUND */
+body {
+    font-family: 'Uber', sans-serif;
+    min-height: 100vh;
+
+    background-image: url('/cms/images/lab.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: #173c2d;
+}
+
+.main-content {
+    padding: 25px;
+}
+
+/* NAVBAR */
+.lab-navbar {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 50px;
+    padding: 18px 25px;
+    margin-bottom: 45px;
+}
+
+.navbar-title {
+    color: #17643e;
+    font-weight: 700;
+}
+
+#technicianName {
+    color: #17643e;
+}
+
+/* DASHBOARD */
+.dashboard-section {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.dashboard-heading {
+    font-size: 38px;
+    font-weight: 700;
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.dashboard-subheading {
+    text-align: center;
+    color: #f0fff5;
+    margin-bottom: 35px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* SUMMARY CARDS */
+.summary-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.96);
+    color: #17643e;
+    width: 260px;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.summary-card h6 {
+    color: #687b70;
+    font-size: 15px;
+}
+
+.summary-card h2 {
+    font-size: 35px;
+    font-weight: 700;
+    color: #198754;
+    margin-top: 10px;
+}
+
+/* TEST TABLE */
+.test-section {
+    background: rgba(255, 255, 255, 0.97);
+    color: #173c2d;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.test-header {
+    margin-bottom: 25px;
+}
+
+.test-header h4 {
+    font-weight: 700;
+    margin: 0;
+}
+
+.test-table {
+    vertical-align: middle;
+}
+
+.test-table thead th {
+    background: #e5f4eb;
+    color: #17643e;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.test-table tbody td {
+    padding: 15px;
+}
+
+/* ACTION BUTTON */
+.result-btn {
+    background: #198754;
+    border: none;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.result-btn:hover {
+    background: #126b40;
+    color: white;
+}
+
+.result-btn:disabled {
+    background: #198754;
+    color: white;
+    opacity: 0.85;
+    cursor: not-allowed;
+}
+
+/* STATUS */
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.status-completed {
+    background: #d1e7dd;
+    color: #0f5132;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* MODAL */
+.modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    color: #173c2d;
+}
+
+.modal-header {
+    background: #17643e;
+    color: white;
+    padding: 20px 25px;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.patient-info {
+    background: #e5f4eb;
+    border-left: 4px solid #198754;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.patient-info h6 {
+    font-weight: 700;
+}
+
+.patient-info p {
+    margin-bottom: 5px;
+}
+
+/* FORM */
+.form-label {
+    font-weight: 500;
+}
+
+.form-control {
+    padding: 11px 13px;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+}
+
+/* BUTTONS */
+.btn-success {
+    background: #198754;
+    border-color: #198754;
+}
+
+.btn-success:hover {
+    background: #126b40;
+    border-color: #126b40;
+}
+
+/* ===== TABLET (below 992px) ===== */
+@media (max-width: 991.98px) {
+    .main-content {
+        padding: 18px;
+    }
+
+    .lab-navbar {
+        padding: 16px 24px;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-heading {
+        font-size: 32px;
+    }
+
+    .summary-cards {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .summary-card {
+        flex: 1 1 200px;
+        width: auto;
+        max-width: 300px;
+    }
+
+    .test-section {
+        padding: 20px;
+    }
+
+    .test-table thead th,
+    .test-table tbody td {
+        padding: 12px;
+    }
+}
+
+
+/* ===== PHONE (below 576px) ===== */
+@media (max-width: 575.98px) {
+    body {
+        background-attachment: scroll; /* fixed backgrounds are glitchy on mobile browsers */
+        background-position: 60% center;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    /* Navbar: stack title above welcome/logout row */
+    .lab-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        border-radius: 24px;
+        padding: 16px 20px;
+        margin-bottom: 24px;
+    }
+
+    .lab-navbar .navbar-title {
+        font-size: 20px;
+    }
+
+    .lab-navbar .ms-auto {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0 !important;
+        gap: 10px !important;
+    }
+
+    #technicianName {
+        font-size: 14px;
+    }
+
+    .dashboard-heading {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    .dashboard-subheading {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    /* Summary cards: stacked, full width */
+    .summary-cards {
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 24px;
+    }
+
+    .summary-card {
+        width: 100%;
+        max-width: none;
+        padding: 18px;
+    }
+
+    .summary-card h2 {
+        font-size: 30px;
+    }
+
+    /* Test section */
+    .test-section {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .test-header {
+        margin-bottom: 16px;
+    }
+
+    .test-header h4 {
+        font-size: 19px;
+    }
+
+    /* Table rows become stacked cards */
+    .test-table thead {
+        display: none;
+    }
+
+    .test-table,
+    .test-table tbody,
+    .test-table tr,
+    .test-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .test-table tbody tr {
+        background: #f4faf6;
+        border: 1px solid #d7eadf;
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+    }
+
+    .test-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        border: none;
+        border-bottom: 1px solid #e0eee6;
+        text-align: right;
+        background: transparent;
+    }
+
+    .test-table tbody td:last-child {
+        border-bottom: none;
+        padding-top: 12px;
+    }
+
+    /* Labels added by CSS, matched by column position */
+    .test-table tbody td:nth-child(1)::before { content: "Test ID"; }
+    .test-table tbody td:nth-child(2)::before { content: "Patient ID"; }
+    .test-table tbody td:nth-child(3)::before { content: "Patient"; }
+    .test-table tbody td:nth-child(4)::before { content: "Test"; }
+    .test-table tbody td:nth-child(5)::before { content: "Status"; }
+
+    .test-table tbody td::before {
+        font-weight: 700;
+        color: #17643e;
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    .test-table tbody td:last-child .result-btn {
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* Modal */
+    .modal-header {
+        padding: 16px 18px;
+    }
+
+    .modal-body {
+        padding: 18px;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+}

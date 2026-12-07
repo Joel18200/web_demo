@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/cms/css/login.css">
+</head>
+
+<body>
+    <section class="hero">
+        <div class="container-fluid h-100">
+            <div class="row h-100 align-items-center">
+                <div class="hero-content col-12 col-md-8 col-lg-7">
+                    <p class="welcome-text">WELCOME TO CMS</p>
+                    <h1>Client Management
+                        <span>System</span>
+                    </h1>
+                    <div class="card login-card shadow-lg border-0 p-4">
+                        <div class="card-body">
+
+                            <h2 class="text-center fw-bold mb-2">
+                                Welcome Back!
+                            </h2>
+
+                            <p class=" short-mess text-center text-muted mb-4">
+                                Sign in to your account
+                            </p>
+
+                            <form id="loginForm">
+
+                                <div class="username mb-3">
+                                    <label for="username" class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="username"
+                                        placeholder="Enter your username" required>
+                                </div>
+
+                                <div class=" password mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="password"
+                                        placeholder="Enter your password" required>
+                                </div>
+
+                                <div class="login-button">
+                                    <button type="submit" class="btn btn-primary">
+                                        <span>Sign In</span>
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="/cms/js/auth.js"></script>
+    <script src="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

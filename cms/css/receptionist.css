@@ -1,0 +1,306 @@
+
+/* =========================
+   GENERAL STYLING
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Uber';
+    src: url('/cms/fonts/UberMoveBold.otf') format('opentype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Uber';
+    src: url('/cms/fonts/UberMoveMedium.otf') format('opentype');
+    font-weight: 500;
+}
+
+body {
+    font-family: 'Uber', sans-serif;
+    min-height: 100vh;
+    background-image: url('/cms/images/reception.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #000;
+}
+
+
+/* =========================
+   MAIN CONTENT
+   ========================= */
+
+.main-content {
+    padding: 25px;
+}
+
+
+/* =========================
+   TOP NAVBAR
+   ========================= */
+
+.main-content .navbar {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 50px !important;
+    width: 750px;
+    max-width: 100%;
+    margin: 0 auto 30px;
+}
+
+.navbar-title {
+    color: #c9152a !important;
+    margin-left: 20px;
+}
+
+.main-content .navbar h4 {
+    font-weight: 700;
+}
+
+
+/* =========================
+   DASHBOARD HEADING
+   ========================= */
+
+.dashboard-heading {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 50px;
+    font-weight: 700;
+    color: #333;
+}
+
+
+/* =========================
+   DASHBOARD CARDS
+   ========================= */
+
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 30px;
+}
+
+.dashboard-cards .card {
+    width: 250px;
+    padding: 20px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+}
+
+.dashboard-cards .card h6 {
+    color: #777;
+    font-size: 15px;
+}
+
+.dashboard-cards .card h2 {
+    color: #c9152a;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+   ========================= */
+
+.action-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+.action-container .btn-danger {
+    background-color: #c9152a;
+    border-color: #c9152a;
+    border-radius: 30px;
+    padding: 14px 35px;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.action-container .btn-danger:hover {
+    background-color: #a80e20;
+    border-color: #a80e20;
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   MODAL STYLING
+   ========================= */
+
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background-color: #c9152a;
+    color: white;
+    padding: 20px 25px;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.modal-title {
+    font-weight: 700;
+}
+
+.modal-body {
+    padding: 30px;
+    background-color: #fff;
+}
+
+
+/* =========================
+   FORM STYLING
+   ========================= */
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 11px 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #c9152a;
+    box-shadow: 0 0 0 0.2rem rgba(201, 21, 42, 0.15);
+}
+
+.form-label {
+    font-weight: 500;
+}
+
+/* ===== TABLET (below 992px) ===== */
+@media (max-width: 991.98px) {
+    .main-content {
+        padding: 18px;
+    }
+
+    .main-content .navbar {
+        width: 100%;
+        padding: 16px 24px !important;
+    }
+
+    .dashboard-heading {
+        font-size: 40px;
+    }
+
+    .dashboard-cards {
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .dashboard-cards .card {
+        flex: 1 1 200px;
+        width: auto;
+        max-width: 300px;
+    }
+
+    .action-container {
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 40px;
+    }
+}
+
+
+/* ===== PHONE (below 576px) ===== */
+@media (max-width: 575.98px) {
+    body {
+        background-attachment: scroll; /* fixed backgrounds are glitchy on mobile browsers */
+        background-position: 60% center;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    /* Navbar: stack title above welcome/logout row */
+    .main-content .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        border-radius: 24px !important;
+        padding: 16px 20px !important;
+        margin-bottom: 24px;
+    }
+
+    .navbar-title {
+        margin-left: 0;
+        font-size: 20px;
+    }
+
+    .main-content .navbar > .d-flex {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px !important;
+    }
+
+    #receptionistName {
+        font-size: 14px;
+    }
+
+    .dashboard-heading {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    /* Cards: stacked, full width */
+    .dashboard-cards {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-top: 16px;
+    }
+
+    .dashboard-cards .card {
+        width: 100%;
+        max-width: none;
+        padding: 16px;
+    }
+
+    .dashboard-cards .card h2 {
+        font-size: 30px;
+    }
+
+    /* Action buttons: stacked, full width */
+    .action-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-top: 30px;
+    }
+
+    .action-container .btn-danger {
+        width: 100%;
+        font-size: 18px;
+        padding: 14px 20px;
+    }
+
+    /* Modals */
+    .modal-header {
+        padding: 16px 18px;
+    }
+
+    .modal-body {
+        padding: 18px;
+    }
+}

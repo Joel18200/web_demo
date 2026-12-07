@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS | Doctor Dashboard</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/cms/css/doctor.css">
+</head>
+
+<body data-role="doctor">
+
+<div class="container-fluid main-content">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg doctor-navbar shadow-sm">
+        <h4 class="navbar-title mb-0">Doctor Dashboard</h4>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <span id="doctorName">Welcome, Doctor</span>
+            <button class=" doctor-button btn btn-outline-light" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-section">
+
+        <h2 class="dashboard-heading">Patient Consultations</h2>
+        <p class="dashboard-subheading">
+            View registered patients and manage consultations.
+        </p>
+
+        <!-- SUMMARY -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h6>Total Registered Patients</h6>
+                <h2 id="totalPatients">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h6>Total Consultations</h6>
+                <h2 id="totalConsultations">0</h2>
+            </div>
+        </div>
+
+        <!-- PATIENT LIST -->
+        <div class="patient-section">
+
+            <div class="patient-header">
+                <h4>Registered Patients</h4>
+
+                <input
+                    type="text"
+                    id="searchPatient"
+                    class="form-control search-box"
+                    placeholder="Search by patient name or ID"
+                >
+            </div>
+
+            <div class="table-responsive">
+                <table class="table patient-table">
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Patient Name</th>
+                            <th>Phone</th>
+                            <th>Gender</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="noPatients" class="text-center text-secondary mt-3">
+                No patients registered yet.
+            </p>
+
+        </div>
+
+    </section>
+</div>
+
+
+<!-- CONSULTATION MODAL -->
+<div class="modal fade" id="consultationModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Patient Consultation</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="patient-info mb-4">
+                    <h6>Patient Details</h6>
+                    <p id="consultPatientName"></p>
+                    <p id="consultPatientId"></p>
+                </div>
+
+                <form id="consultationForm">
+
+                    <input type="hidden" id="consultPatientIdValue">
+
+                    <div class="mb-3">
+                        <label class="form-label">Symptoms</label>
+                        <textarea id="symptoms" class="form-control"
+                                  rows="3" required
+                                  placeholder="Describe patient symptoms"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Diagnosis</label>
+                        <textarea id="diagnosis" class="form-control"
+                                  rows="3" required
+                                  placeholder="Enter diagnosis"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Prescription</label>
+                        <textarea id="prescription" class="form-control"
+                                  rows="3"
+                                  placeholder="Enter prescribed medicines and dosage"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Treatment Notes</label>
+                        <textarea id="treatmentNotes" class="form-control"
+                                  rows="2"
+                                  placeholder="Additional treatment instructions"></textarea>
+                    </div>
+
+                    <hr>
+
+                    <h6 class="lab-heading">Request Laboratory Test (Optional)</h6>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Lab Test</label>
+                        <select id="labTest" class="form-select">
+                            <option value="">No lab test required</option>
+                            <option value="Complete Blood Count (CBC)">Complete Blood Count (CBC)</option>
+                            <option value="Blood Sugar Test">Blood Sugar Test</option>
+                            <option value="Lipid Profile">Lipid Profile</option>
+                            <option value="Liver Function Test (LFT)">Liver Function Test (LFT)</option>
+                            <option value="Kidney Function Test (KFT)">Kidney Function Test (KFT)</option>
+                            <option value="Thyroid Function Test">Thyroid Function Test</option>
+                            <option value="Urine Test">Urine Test</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3" id="otherTestContainer" hidden>
+                        <label class="form-label">Specify Test</label>
+                        <input type="text" id="otherLabTest"
+                               class="form-control"
+                               placeholder="Enter laboratory test name">
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                                data-bs-dismiss="modal">Cancel</button>
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Consultation
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+<script src="/cms/js/auth-guard.js"></script>
+<script src="/cms/js/doctor.js"></script>
+
+</body>
+</html>

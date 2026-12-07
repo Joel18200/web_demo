@@ -1,0 +1,259 @@
+/*
+Login Page
+*/
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+@font-face {
+    font-family: 'Uber';
+    src: url('/cms/fonts/UberMoveBold.otf') format('opentype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Uber';
+    src: url('/cms/fonts/UberMoveMedium.otf') format('opentype');
+    font-weight: 500;
+}
+
+.hero {
+    min-height: 100vh;
+    background-image: url("/cms/images/hero.png");
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content h1 {
+    font-family: 'Uber', sans-serif;
+    font-weight: 700;
+    position: relative;
+    margin-left: 80px;
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #1769d2;
+}
+
+.welcome-text {
+    font-family: 'Uber', sans-serif;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: 9px;
+    position: relative;
+    top: 80px;
+    margin-top: 0;
+    margin-left: 100px;
+    margin-bottom: 100px;
+
+    color: #1769d2;
+}
+
+.login-button{
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    margin-right: 20px;
+    transition: 0.3s;
+}
+
+.login-button:hover{
+    transform: translateY(-3px) scale(1.2);
+}
+.login-button button {
+    font-size: 18px;
+    border-radius: 50px !important;
+    padding: 14px 35px;
+}
+
+.login-card {
+    position: relative;
+    left: 80px;
+    top: 20px;
+    width: 500px;
+    border-radius: 30px;
+    background-color: rgba(255, 255, 255, 0);
+}
+
+.login-button span {
+    display: block;
+    font-family: 'Uber';
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.username {
+    font-family: "Uber";
+    font-size: 20px;
+    font-weight: bolder;
+}
+
+.password{
+    font-family: "Uber";
+    font-size: 20px;
+    font-weight: bolder;
+}
+
+.login-card h2{
+    font-family: "Uber";
+}
+
+.short-mess{
+    font-family: "Uber";
+}
+
+/* ===== TABLET PORTRAIT (576px to 1199px, tall screens only) ===== */
+@media (min-width: 576px) and (max-width: 1199.98px) and (orientation: portrait) {
+    .hero {
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        background-position: 65% center;
+    }
+
+    .hero .h-100 {
+        height: auto !important;
+    }
+
+    .hero-content {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .welcome-text {
+        top: 0;
+        margin-left: 60px;
+        margin-bottom: 40px;
+        font-size: 28px;
+        letter-spacing: 8px;
+    }
+
+    .hero-content h1 {
+        margin-left: 60px;
+        margin-bottom: 40px;
+        font-size: clamp(48px, 8vw, 80px);
+        line-height: 1.15;
+    }
+
+    .login-card {
+        left: 60px;
+        top: 0;
+        width: 100%;
+        max-width: 620px;
+        padding: 40px !important;
+    }
+
+    .login-card h2 {
+        font-size: 36px;
+    }
+
+    .short-mess {
+        font-size: 22px;
+    }
+
+    .username,
+    .password {
+        font-size: 24px;
+    }
+
+    .login-card .form-control {
+        padding: 16px 18px;
+        font-size: 20px;
+    }
+
+    .login-button {
+        margin-top: 36px;
+        margin-right: 0;
+    }
+
+    .login-button button {
+        font-size: 22px;
+        padding: 18px 60px;
+    }
+}
+
+/* ===== PHONE (below 576px) ===== */
+@media (max-width: 575.98px) {
+    .hero {
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        background-position: 70% center;
+    }
+
+    /* Bootstrap's h-100 stops vertical centering, so release it on phones */
+    .hero .h-100 {
+        height: auto !important;
+    }
+
+    .hero-content {
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .welcome-text {
+        top: 0;
+        margin-left: 20px;
+        margin-bottom: 20px;
+        font-size: 16px;
+        letter-spacing: 5px;
+    }
+
+    .hero-content h1 {
+        margin-left: 20px;
+        margin-bottom: 20px;
+        font-size: 10vw;
+        line-height: 1.15;
+    }
+
+    .login-card {
+        left: 0;
+        top: 0;
+        width: calc(100% - 40px);
+        max-width: none;
+        margin: 0 20px;
+        padding: 20px !important;
+        background-color: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    .login-card h2 {
+        font-size: 26px;
+    }
+
+    .username,
+    .password {
+        font-size: 17px;
+    }
+
+    .login-button {
+        margin-right: 0;
+        margin-top: 24px;
+    }
+
+    .login-button button {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    .login-button span {
+        font-size: 18px;
+    }
+
+    .login-button:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS | Lab Technician</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/cms/css/labtechnician.css">
+</head>
+
+<body data-role="labtechnician">
+
+<div class="container-fluid main-content">
+
+    <!-- NAVBAR -->
+    <nav class="navbar lab-navbar shadow-sm">
+        <h4 class="navbar-title mb-0">Laboratory Dashboard</h4>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <span id="technicianName">Welcome, Lab Technician</span>
+            <button class="btn btn-outline-success" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-section">
+
+        <h2 class="dashboard-heading">Laboratory Test Management</h2>
+        <p class="dashboard-subheading">
+            View requested tests and update patient test results.
+        </p>
+
+        <!-- SUMMARY CARDS -->
+        <div class="summary-cards">
+
+            <div class="summary-card">
+                <h6>Total Tests</h6>
+                <h2 id="totalTests">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h6>Pending Tests</h6>
+                <h2 id="pendingTests">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h6>Completed Tests</h6>
+                <h2 id="completedTests">0</h2>
+            </div>
+
+        </div>
+
+        <!-- TEST TABLE -->
+        <div class="test-section">
+
+            <div class="test-header">
+                <h4>Laboratory Test Requests</h4>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table test-table">
+
+                    <thead>
+                        <tr>
+                            <th>Test ID</th>
+                            <th>Patient ID</th>
+                            <th>Patient Name</th>
+                            <th>Test Name</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="testTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="noTests" class="text-center text-secondary mt-3">
+                No laboratory tests requested yet.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ENTER TEST RESULT MODAL -->
+<div class="modal fade" id="resultModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Enter Laboratory Result</h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="patient-info mb-4">
+                    <h6>Patient and Test Details</h6>
+                    <p id="resultPatientName"></p>
+                    <p id="resultPatientId"></p>
+                    <p id="resultTestName"></p>
+                </div>
+
+                <form id="resultForm">
+
+                    <input type="hidden" id="selectedTestId">
+
+                    <div class="mb-3">
+                        <label class="form-label">Test Result</label>
+
+                        <textarea
+                            id="testResult"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Enter the laboratory test result"
+                            required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Remarks (Optional)</label>
+
+                        <textarea
+                            id="testRemarks"
+                            class="form-control"
+                            rows="2"
+                            placeholder="Enter additional remarks"></textarea>
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-success">
+                            Save Result
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+<script src="/cms/js/auth-guard.js"></script>
+<script src="/cms/js/labtechnician.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hero {
+    width: 100%;
+    min-height: 100vh;
+
+    background-image: url("/cms/images/hero.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content .btn-primary {
+    background-color: #1769d2;
+    border-color: #1769d2;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+    margin-left: 90px;
+    padding: 14px 35px !important;
+    font-size: 20px;
+}
+
+.hero-content .btn-primary:hover {
+    background-color: #104fa5;
+    border-color: #104fa5;
+    transform: translateY(-3px) scale(1.2);
+}
+
+@font-face {
+    font-family: 'Uber';
+    src: url('/cms/fonts/UberMoveBold.otf') format('opentype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Uber';
+    src: url('/cms/fonts/UberMoveMedium.otf') format('opentype');
+    font-weight: 500;
+}
+
+.hero-content h1 {
+    font-family: 'Uber', sans-serif;
+    font-weight: 700;
+    position: relative;
+    margin-left: 80px;
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #1769d2;
+}
+
+.hero-content h3 {
+    font-family: 'Uber', sans-serif;
+    font-weight: bolder;
+    position: relative;
+    margin-left: 80px;
+    font-size: 40px;
+    color: rgb(85, 85, 85);
+}
+
+.description {
+    font-family: 'Uber', sans-serif;
+    font-weight: 500;
+    position: relative;
+    margin-left: 80px;
+    font-size: 25px;
+    color: rgb(85, 85, 85);
+}
+
+.description span {
+    display: block;
+}
+
+.welcome-text {
+    font-family: 'Uber', sans-serif;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: 9px;
+    position: relative;
+    top: 80px;
+    margin-top: 0;
+    margin-left: 100px;
+    margin-bottom: 100px;
+    color: #1769d2;
+}
+
+
+/* ===== TABLET PORTRAIT (576px to 1199px, tall screens only) ===== */
+@media (min-width: 576px) and (max-width: 1199.98px) and (orientation: portrait) {
+    .hero {
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        background-position: 65% center;
+    }
+
+    /* Bootstrap's h-100 stops vertical centering, so release it */
+    .hero .h-100 {
+        height: auto !important;
+    }
+
+    .hero-content {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .welcome-text {
+        top: 0;
+        margin-left: 60px;
+        margin-bottom: 40px;
+        font-size: 28px;
+        letter-spacing: 8px;
+    }
+
+    .hero-content h1 {
+        margin-left: 60px;
+        margin-bottom: 32px;
+        font-size: clamp(48px, 9vw, 90px);
+        line-height: 1.15;
+    }
+
+    .hero-content h3 {
+        margin-left: 60px;
+        margin-bottom: 24px;
+        font-size: clamp(26px, 4.5vw, 44px);
+    }
+
+    .description {
+        margin-left: 60px;
+        font-size: clamp(20px, 3vw, 30px);
+        line-height: 1.6;
+    }
+
+    .hero-content .btn-primary {
+        margin-left: 60px;
+        margin-top: 36px !important;
+        font-size: 22px;
+        padding: 18px 50px !important;
+    }
+}
+
+
+/* ===== PHONE (below 576px) ===== */
+@media (max-width: 575.98px) {
+    .hero {
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        background-position: 70% center;
+    }
+
+    /* Bootstrap's h-100 stops the vertical centering, so release it on phones */
+    .hero .h-100 {
+        height: auto !important;
+    }
+
+    .hero-content {
+        padding-bottom: 12vh; /* lifts the block slightly above true center */
+    }
+
+    .welcome-text {
+        top: 0;
+        margin-left: 20px;
+        margin-bottom: 28px;
+        font-size: 16px;
+        letter-spacing: 5px;
+    }
+
+    .hero-content h1 {
+        margin-left: 20px;
+        margin-bottom: 28px;
+        font-size: 10.5vw;
+        line-height: 1.15;
+    }
+
+    .hero-content h3 {
+        margin-left: 20px;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .description {
+        margin-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .hero-content .btn-primary {
+        margin-left: 20px;
+        margin-top: 28px !important;
+        font-size: 18px;
+        padding: 14px 36px !important;
+    }
+}

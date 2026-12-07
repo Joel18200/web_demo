@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CMS | Pharmacist Dashboard</title>
+
+    <link rel="stylesheet" href="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/cms/css/pharmacist.css">
+</head>
+
+<body data-role="pharmacist">
+
+<div class="container-fluid main-content">
+
+    <!-- NAVBAR -->
+    <nav class="navbar pharmacy-navbar shadow-sm">
+
+        <h4 class="navbar-title mb-0">Pharmacist Dashboard</h4>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <span id="pharmacistName">Welcome, Pharmacist</span>
+            <button class="pharmacy-button btn btn-outline-light" id="logoutBtn">Logout</button>
+        </div>
+
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-section">
+
+        <h2 class="dashboard-heading">Medicine Dispensing</h2>
+
+        <p class="dashboard-subheading">
+            Review doctor prescriptions and dispense medicines to patients.
+        </p>
+
+        <!-- SUMMARY CARDS -->
+        <div class="summary-cards">
+
+            <div class="summary-card">
+                <h6>Total Prescriptions</h6>
+                <h2 id="totalPrescriptions">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h6>Pending Prescriptions</h6>
+                <h2 id="pendingPrescriptions">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h6>Medicine Given</h6>
+                <h2 id="dispensedPrescriptions">0</h2>
+            </div>
+
+        </div>
+
+        <!-- PRESCRIPTION TABLE -->
+        <div class="prescription-section">
+
+            <div class="prescription-header">
+                <h4>Doctor Prescriptions</h4>
+
+                <input
+                    type="text"
+                    id="searchPrescription"
+                    class="form-control search-box"
+                    placeholder="Search patient name or ID"
+                >
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table prescription-table">
+
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Patient Name</th>
+                            <th>Doctor</th>
+                            <th>Prescription</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="prescriptionTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="noPrescriptions" class="text-center text-secondary mt-3">
+                No prescriptions available yet.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- DISPENSE MEDICINE MODAL -->
+<div class="modal fade" id="dispenseModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Dispense Medicines</h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <!-- PATIENT DETAILS -->
+                <div class="patient-info mb-4">
+
+                    <h6>Patient Details</h6>
+
+                    <p id="dispensePatientName"></p>
+                    <p id="dispensePatientId"></p>
+                    <p id="dispenseDoctor"></p>
+
+                </div>
+
+                <!-- DOCTOR PRESCRIPTION -->
+                <div class="prescription-info mb-4">
+
+                    <h6>Doctor's Prescription</h6>
+
+                    <p id="doctorPrescription"></p>
+
+                </div>
+
+                <!-- DISPENSING FORM -->
+                <form id="dispenseForm">
+
+                    <input type="hidden" id="selectedConsultationId">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Medicines Dispensed
+                        </label>
+
+                        <textarea
+                            id="medicinesGiven"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Enter the medicines actually given to the patient"
+                            required>
+                        </textarea>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Quantity / Dosage Details
+                        </label>
+
+                        <textarea
+                            id="medicineQuantity"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Enter quantity and dosage supplied"
+                            required>
+                        </textarea>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-success">
+                            Mark as Dispensed
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/bootstrap-5.2.3-dist/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+<script src="/cms/js/auth-guard.js"></script>
+<script src="/cms/js/pharmacist.js"></script>
+
+</body>
+</html>
